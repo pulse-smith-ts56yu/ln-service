@@ -24,7 +24,7 @@ module.exports = (args) => {
       lnd_grpc_api: args.lnd_grpc_api,
       rhash: req.params.rhash,
     },
-    returnJson({res: res}));
+    returnJson({res}));
   });
 
   return router;
