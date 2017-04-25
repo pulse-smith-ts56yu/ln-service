@@ -8,6 +8,8 @@
   [{
     id: <Channel Id String>
     is_active: <Channel Active Bool>
+    is_closing: <Channel Closing Bool>
+    is_opening: <Channel Opening Bool>
     local_balance: <Local Balance Satoshis Number>
     partner_public_key: <Channel Partner Public Key String>
     received: <Received Satoshis Number>
@@ -41,6 +43,8 @@ module.exports = (args, cbk) => {
       return {
         id: channel.chan_id,
         is_active: channel.active,
+        is_closing: false,
+        is_opening: false,
         local_balance: parseInt(channel.local_balance),
         partner_public_key: channel.remote_pubkey,
         received: parseInt(channel.total_satoshis_received),
