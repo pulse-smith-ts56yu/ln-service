@@ -12,7 +12,7 @@ const {getChannels} = require('./lightning');
     lnd: {listChannels: <Function>}
   }
 
-  @returns via cbk
+  @returns via Promise
   {
     channels: [{
       capacity: <Channel Token Capacity Number>
