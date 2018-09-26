@@ -12,8 +12,6 @@ const {spawnLnd} = require('./../macros');
 
 const pass = 'pass';
 const user = 'user';
-const remotePeerSyncingError = 'StillSyncing';
-const remoteServiceErrorCode = 503;
 
 // Adding peers should result in a connected peer
 test(`Add a peer`, async ({end, equal}) => {
