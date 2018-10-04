@@ -1,6 +1,5 @@
-const {subscribeToTransactions} = require('./../lightning');
-
 const {broadcastResponse} = require('./../async-util');
+const {subscribeToTransactions} = require('./../lightning');
 
 /** Subscribe to transactions.
 
