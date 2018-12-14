@@ -14,6 +14,7 @@ const {routeFromHops} = require('./../../routing');
 const channelCapacityTokens = 1e6;
 const confirmationCount = 20;
 const defaultFee = 1e3;
+const mtok = '000';
 const tokens = 1e4;
 
 // Rebalancing channels should result in balanced channels
@@ -22,6 +23,7 @@ test('Rebalance', async ({end, equal}) => {
 
   const {lnd} = cluster.control;
 
+  // Create a channel from the control to the target node
   const controlToTargetChannel = await openChannel({
     lnd,
     chain_fee_tokens_per_vbyte: defaultFee,
@@ -30,8 +32,10 @@ test('Rebalance', async ({end, equal}) => {
     socket: `${cluster.target.listen_ip}:${cluster.target.listen_port}`,
   });
 
+  // Generate to confirm the channel
   await cluster.generate({count: confirmationCount, node: cluster.control});
 
+  // Create a channel from the target back to the control
   const targetToControlChannel = await openChannel({
     chain_fee_tokens_per_vbyte: defaultFee,
     lnd: cluster.target.lnd,
@@ -40,17 +44,17 @@ test('Rebalance', async ({end, equal}) => {
     socket: `${cluster.control.listen_ip}:${cluster.control.listen_port}`,
   });
 
+  // Generate to confirm the channel
   await cluster.generate({count: confirmationCount, node: cluster.target});
 
   const height = (await getWalletInfo({lnd})).current_block_height;
   const invoice = await createInvoice({lnd, tokens});
-  const mtokens = `${tokens}000`;
+  const mtokens = `${tokens}${mtok}`;
 
   await delay(1000);
 
-  const {channels} = await getChannels({lnd});
-
-  const hops = channels.map(({id}) => {
+  // Get control's channels
+  const hops = (await getChannels({lnd})).channels.map(({id}) => {
     return {
       base_fee_mtokens: '1000',
       block_height: decodeChanId({number: id}).block_height,
@@ -60,9 +64,10 @@ test('Rebalance', async ({end, equal}) => {
     };
   });
 
+  const {id} = invoice;
+
   hops.sort((a, b) => a.block_height < b.block_height ? -1 : 1);
 
-  const {id} = invoice;
   const routes = [routeFromHops({height, hops, mtokens})];
 
   const selfPay = await pay({lnd, path: {id, routes}});
