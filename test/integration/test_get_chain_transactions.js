@@ -68,4 +68,3 @@ test(`Get chain transactions`, async ({deepIs, end, equal, fail}) => {
 
   return end();
 });
-
