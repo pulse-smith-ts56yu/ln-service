@@ -12,9 +12,10 @@ const initialConfirmationCount = 0;
     [fee_tokens_per_vbyte]: <Chain Fee Tokens Per Virtual Byte Number>
     [is_send_all]: <Send All Funds Bool>
     lnd: <LND GRPC Object>
+    [log]: <Log Function>
     [target_confirmations]: <Confirmations To Wait Number>
     tokens: <Tokens To Send Number>
-    wss: <Web Socket Server Object>
+    [wss]: [<Web Socket Server Object>]
   }
 
   @returns via cbk
