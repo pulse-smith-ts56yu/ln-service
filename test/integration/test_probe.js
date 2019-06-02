@@ -118,7 +118,7 @@ test('Probe', async ({end, equal}) => {
   await cluster.generate({count: confirmationCount, node: cluster.target});
 
   await waitForChannel({
-id: newChannel.transaction_id,
+    id: newChannel.transaction_id,
     lnd: cluster.target.lnd,
   });
 
