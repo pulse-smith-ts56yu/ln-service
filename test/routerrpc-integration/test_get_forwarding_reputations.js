@@ -109,13 +109,13 @@ test('Get forwarding reputations', async ({deepIs, end, equal}) => {
   if (!!node.channels.length) {
     const [channel] = node.channels;
 
-    equal(node.general_success_odds, defaultOdds, 'Node odds are default');
+    equal(node.confidence, defaultOdds, 'Node odds are default');
     equal(node.last_failed_forward_at, undefined, 'No last forward set');
 
     equal(channel.id, targetToRemoteChan.id, 'Fail channel id returned');
     equal(!!channel.last_failed_forward_at, true, 'Last fail time returned');
     equal(channel.min_relevant_tokens, tokens, 'Min relevant tokens set');
-    equal(channel.success_odds < 1000, true, 'Success odds returned');
+    equal(channel.confidence < 1000, true, 'Success odds returned');
   } else {
     const [peer] = node.peers;
 
