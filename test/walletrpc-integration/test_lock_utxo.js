@@ -22,7 +22,7 @@ const tokens = 1e6;
 const txIdHexByteLength = 64;
 
 // Locking a UTXO should result in the UTXO being unspendable
-test(`Lock UTXO`, async ({deepIs, end, equal, rejects}) => {
+test(`Lock UTXO`, async ({end, equal, rejects, strictSame}) => {
   const cluster = await createCluster({is_remote_skipped: true});
 
   const {lnd} = cluster.target;
@@ -33,6 +33,7 @@ test(`Lock UTXO`, async ({deepIs, end, equal, rejects}) => {
 
   try {
     const lock = await lockUtxo({
+      expires_at: new Date(Date.now() + (1000 * 60)).toISOString(),
       lnd: cluster.control.lnd,
       transaction_id: utxo.transaction_id,
       transaction_vout: utxo.transaction_vout,
@@ -48,7 +49,7 @@ test(`Lock UTXO`, async ({deepIs, end, equal, rejects}) => {
       'UTXO is locked'
     );
   } catch (err) {
-    deepIs(
+    strictSame(
       err,
       [501, 'BackingLndDoesNotSupportLockingUtxos'],
       'Got unsupported error'
